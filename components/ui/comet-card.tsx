@@ -5,9 +5,10 @@ import {
   useMotionValue,
   useSpring,
   useTransform,
-  useMotionTemplate,
 } from "framer-motion";
 import { cn } from "@/lib/utils";
+
+const SPRING_CONFIG = { stiffness: 260, damping: 24, mass: 0.5 };
 
 export const CometCard = ({
   rotateDepth = 17.5,
@@ -20,13 +21,20 @@ export const CometCard = ({
   className?: string;
   children: React.ReactNode;
 }) => {
+  const [isHovered, setIsHovered] = React.useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const rectRef = useRef<{
+    left: number;
+    top: number;
+    width: number;
+    height: number;
+  } | null>(null);
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
 
-  const mouseXSpring = useSpring(x);
-  const mouseYSpring = useSpring(y);
+  const mouseXSpring = useSpring(x, SPRING_CONFIG);
+  const mouseYSpring = useSpring(y, SPRING_CONFIG);
 
   const rotateX = useTransform(
     mouseYSpring,
@@ -50,30 +58,41 @@ export const CometCard = ({
     [`${translateDepth}px`, `-${translateDepth}px`],
   );
 
-  const glareX = useTransform(mouseXSpring, [-0.5, 0.5], [0, 100]);
-  const glareY = useTransform(mouseYSpring, [-0.5, 0.5], [0, 100]);
+  // Move a pre-painted glare layer with GPU transforms instead of repainting radial-gradient every frame
+  const glareX = useTransform(mouseXSpring, [-0.5, 0.5], ["-25%", "25%"]);
+  const glareY = useTransform(mouseYSpring, [-0.5, 0.5], ["-25%", "25%"]);
 
-  const glareBackground = useMotionTemplate`radial-gradient(circle at ${glareX}% ${glareY}%, rgba(255, 255, 255, 0.9) 10%, rgba(255, 255, 255, 0.75) 20%, rgba(255, 255, 255, 0) 80%)`;
+  const measureRect = () => {
+    if (!ref.current) return;
+    const rect = ref.current.getBoundingClientRect();
+    rectRef.current = {
+      left: rect.left,
+      top: rect.top,
+      width: rect.width,
+      height: rect.height,
+    };
+  };
+
+  const handleMouseEnter = () => {
+    setIsHovered(true);
+    measureRect();
+  };
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!ref.current) return;
+    if (!rectRef.current) measureRect();
+    const rect = rectRef.current;
+    if (!rect || !rect.width || !rect.height) return;
 
-    const rect = ref.current.getBoundingClientRect();
+    const xPct = (e.clientX - rect.left) / rect.width - 0.5;
+    const yPct = (e.clientY - rect.top) / rect.height - 0.5;
 
-    const width = rect.width;
-    const height = rect.height;
-
-    const mouseX = e.clientX - rect.left;
-    const mouseY = e.clientY - rect.top;
-
-    const xPct = mouseX / width - 0.5;
-    const yPct = mouseY / height - 0.5;
-
-    x.set(xPct);
-    y.set(yPct);
+    x.set(Math.max(-0.5, Math.min(0.5, xPct)));
+    y.set(Math.max(-0.5, Math.min(0.5, yPct)));
   };
 
   const handleMouseLeave = () => {
+    setIsHovered(false);
+    rectRef.current = null;
     x.set(0);
     y.set(0);
   };
@@ -85,6 +104,7 @@ export const CometCard = ({
     >
       <motion.div
         ref={ref}
+        onMouseEnter={handleMouseEnter}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         style={{
@@ -98,21 +118,26 @@ export const CometCard = ({
         }}
         initial={{ scale: 1, z: 0 }}
         whileHover={{
-          scale: 1.05,
-          z: 50,
-          transition: { duration: 0.2 },
+          scale: 1.04,
+          z: 40,
+          transition: { duration: 0.2, ease: "easeOut" },
         }}
-        className="relative rounded-2xl"
+        className="relative rounded-2xl will-change-transform"
       >
         {children}
-        <motion.div
-          className="pointer-events-none absolute inset-0 z-50 h-full w-full rounded-[16px] mix-blend-overlay"
-          style={{
-            background: glareBackground,
-            opacity: 0.6,
-          }}
-          transition={{ duration: 0.2 }}
-        />
+        <div className="pointer-events-none absolute inset-0 z-50 overflow-hidden rounded-[16px]">
+          <motion.div
+            className="pointer-events-none absolute -inset-1/2 h-[200%] w-[200%] mix-blend-soft-light will-change-transform"
+            animate={{ opacity: isHovered ? 0.55 : 0 }}
+            transition={{ duration: 0.25, ease: "easeOut" }}
+            style={{
+              x: glareX,
+              y: glareY,
+              background:
+                "radial-gradient(circle at 50% 50%, rgba(241, 246, 249, 0.9) 0%, rgba(241, 246, 249, 0.35) 28%, rgba(241, 246, 249, 0) 62%)",
+            }}
+          />
+        </div>
       </motion.div>
     </div>
   );
