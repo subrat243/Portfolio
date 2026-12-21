@@ -30,8 +30,8 @@ export const ProjectCard = ({
     >
       <motion.div
         whileHover={{ y: -8 }}
-        transition={{ duration: 0.4, ease: "easeOut" }}
-        className="relative overflow-hidden rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-[#9BA4B5]/20 bg-white/60 backdrop-blur-xl hover:shadow-[0_20px_40px_rgba(33,42,62,0.08)] hover:border-[#212A3E]/30 transition-all duration-500 h-full flex flex-col"
+        transition={{ duration: 0.25, ease: "easeOut" }}
+        className="relative overflow-hidden rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-[#9BA4B5]/20 bg-white/95 hover:shadow-[0_20px_40px_rgba(33,42,62,0.08)] hover:border-[#212A3E]/30 transition-[box-shadow,border-color] duration-300 h-full flex flex-col will-change-transform"
       >
         {/* Top Content (Light) */}
         <div className="p-6 lg:p-8 flex flex-col flex-grow z-10 relative">
@@ -65,13 +65,13 @@ export const ProjectCard = ({
               {technologies.slice(0, 3).map((tech) => (
                 <span
                   key={tech}
-                  className="px-2.5 py-1 text-[11px] font-semibold tracking-wide uppercase rounded-md border transition-colors duration-300 bg-white/10 text-white border-white/10 group-hover:border-white/20 group-hover:bg-white/20 backdrop-blur-md"
+                  className="px-2.5 py-1 text-[11px] font-semibold tracking-wide uppercase rounded-md border transition-colors duration-200 bg-white/10 text-white border-white/10 group-hover:border-white/20 group-hover:bg-white/20"
                 >
                   {tech}
                 </span>
               ))}
               {technologies.length > 3 && (
-                <span className="px-2.5 py-1 bg-white/10 text-white text-[11px] font-semibold tracking-wide uppercase rounded-md border border-white/10 backdrop-blur-md">
+                <span className="px-2.5 py-1 bg-white/10 text-white text-[11px] font-semibold tracking-wide uppercase rounded-md border border-white/10">
                   +{technologies.length - 3}
                 </span>
               )}
