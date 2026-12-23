@@ -9,6 +9,7 @@ import {
   slideInFromTop,
 } from "@/lib/motion";
 import { Highlighter } from "@/components/ui/highlighter";
+import ScrambledText from "@/components/ui/scrambled-text";
 import VariableProximity from "@/components/ui/variable-proximity";
 import { useRef } from "react";
 
@@ -60,64 +61,97 @@ export const About = () => {
               />
             </motion.div>
 
-            <motion.p
+            <motion.div
               variants={slideInFromRight(0.4)}
-              className="text-lg text-[#394867] leading-relaxed"
+              className="flex flex-col gap-4 text-lg text-[#394867] leading-relaxed"
             >
-              Behind every terminal command is a curious mind driven by one
-              question:
-              <br />
-              <br />
-              <Highlighter
-                isView
-                action="box"
-                color="#DDE6ED"
-                className="text-[#212A3E] px-1 italic"
+              <ScrambledText
+                effect="scramble"
+                radius={45}
+                strength={1}
+                trail={0.6}
+                duration={1.2}
+                speed={0.5}
+                scrambleChars=".:"
+                clickBurst
+                intro
               >
-                &quot;How can this be made more secure?&quot;
-              </Highlighter>
-            </motion.p>
+                Behind every terminal command is a curious mind driven by one
+                question:
+              </ScrambledText>
+              <div>
+                <Highlighter
+                  isView
+                  action="box"
+                  color="#DDE6ED"
+                  className="text-[#212A3E] px-1 italic"
+                >
+                  &quot;How can this be made more secure?&quot;
+                </Highlighter>
+              </div>
+            </motion.div>
 
-            <motion.p
-              variants={slideInFromRight(0.5)}
-              className="text-lg text-[#394867]/90 leading-relaxed"
-            >
-              As a{" "}
-              <span className="text-[#212A3E] font-medium">
-                cybersecurity enthusiast
-              </span>{" "}
-              and a learner who thrives on exploring the intricate world of
-              digital security, I focused on{" "}
-              <span className="text-[#212A3E] font-medium">
-                penetration testing
-              </span>
-              , <span className="text-[#212A3E] font-medium">web security</span>
-              , and{" "}
-              <span className="text-[#212A3E] font-medium">
-                network defense
-              </span>
-              . I enjoy turning curiosity into practical skills through
-              real-world labs, security research, and personal projects.
-            </motion.p>
+            <motion.div variants={slideInFromRight(0.5)}>
+              <ScrambledText
+                className="text-lg text-[#394867]/90 leading-relaxed"
+                effect="scramble"
+                radius={45}
+                strength={1}
+                trail={0.6}
+                duration={1.2}
+                speed={0.5}
+                scrambleChars=".:"
+                clickBurst
+                intro
+              >
+                As a{" "}
+                <span className="text-[#212A3E] font-medium">
+                  cybersecurity enthusiast
+                </span>{" "}
+                and a learner who thrives on exploring the intricate world of
+                digital security, I focused on{" "}
+                <span className="text-[#212A3E] font-medium">
+                  penetration testing
+                </span>
+                ,{" "}
+                <span className="text-[#212A3E] font-medium">web security</span>
+                , and{" "}
+                <span className="text-[#212A3E] font-medium">
+                  network defense
+                </span>
+                . I enjoy turning curiosity into practical skills through
+                real-world labs, security research, and personal projects.
+              </ScrambledText>
+            </motion.div>
 
-            <motion.p
-              variants={slideInFromRight(0.6)}
-              className="text-lg text-[#394867]/90 leading-relaxed"
-            >
-              My goal is simple:{" "}
-              <span className="text-[#212A3E] font-medium">
-                never stop learning
-              </span>
-              ,{" "}
-              <span className="text-[#212A3E] font-medium">
-                never stop experimenting
-              </span>
-              , and{" "}
-              <span className="text-[#212A3E] font-medium">
-                never stop improving
-              </span>
-              .
-            </motion.p>
+            <motion.div variants={slideInFromRight(0.6)}>
+              <ScrambledText
+                className="text-lg text-[#394867]/90 leading-relaxed"
+                effect="scramble"
+                radius={45}
+                strength={1}
+                trail={0.6}
+                duration={1.2}
+                speed={0.5}
+                scrambleChars=".:"
+                clickBurst
+                intro
+              >
+                My goal is simple:{" "}
+                <span className="text-[#212A3E] font-medium">
+                  never stop learning
+                </span>
+                ,{" "}
+                <span className="text-[#212A3E] font-medium">
+                  never stop experimenting
+                </span>
+                , and{" "}
+                <span className="text-[#212A3E] font-medium">
+                  never stop improving
+                </span>
+                .
+              </ScrambledText>
+            </motion.div>
           </motion.div>
 
           {/* GIF Frame */}
