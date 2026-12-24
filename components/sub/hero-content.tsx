@@ -2,19 +2,17 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { useState } from "react";
 
 import {
   slideInFromLeft,
   slideInFromRight,
   slideInFromTop,
 } from "@/lib/motion";
+import DecryptedText from "@/components/ui/decrypted-text";
 import { EncryptedText } from "@/components/ui/encrypted-text";
 import { CometCard } from "@/components/ui/comet-card";
 
 export const HeroContent = () => {
-  const [showSecondLine, setShowSecondLine] = useState(false);
-
   return (
     <motion.div
       initial="hidden"
@@ -39,27 +37,47 @@ export const HeroContent = () => {
           className="flex flex-col gap-4 pointer-events-none"
         >
           <div className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-[80px] font-bold text-[#212A3E] leading-[1.1] pointer-events-none">
-            <div className="mb-2 pointer-events-none">
-              <EncryptedText
-                text="Hello, I'm "
+            <div className="mb-2 pointer-events-auto w-fit">
+              <DecryptedText
+                text="Hello, I'm"
+                animateOn="inViewHover"
+                effect="scramble"
+                sequential
+                revealDirection="start"
+                speed={60}
+                maxIterations={10}
+                hoverRadius={100}
+                scrambleColor="#9BA4B5"
+                loop={false}
+                loopDelay={2000}
+                useOriginalCharsOnly={false}
+                characters="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!@#$%^&*()_+"
+                className="text-[#212A3E]"
                 encryptedClassName="text-[#9BA4B5] font-mono"
-                revealedClassName="text-[#212A3E]"
-                revealDelayMs={100}
-                flipDelayMs={80}
-                onComplete={() => setShowSecondLine(true)}
+                clickMode="once"
               />
             </div>
-            {showSecondLine && (
-              <div className="flex items-center gap-2 pointer-events-none md:whitespace-nowrap">
-                <EncryptedText
-                  text="Subrat Samantaray"
-                  encryptedClassName="text-[#9BA4B5] font-mono"
-                  revealedClassName="text-[#394867]"
-                  revealDelayMs={120}
-                  flipDelayMs={80}
-                />
-              </div>
-            )}
+            <div className="flex items-center gap-2 pointer-events-auto md:whitespace-nowrap">
+              <DecryptedText
+                text="Subrat Samantaray"
+                parentClassName="md:whitespace-nowrap"
+                animateOn="inViewHover"
+                effect="scramble"
+                sequential
+                revealDirection="start"
+                speed={60}
+                maxIterations={10}
+                hoverRadius={100}
+                scrambleColor="#9BA4B5"
+                loop={false}
+                loopDelay={2000}
+                useOriginalCharsOnly={false}
+                characters="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!@#$%^&*()_+"
+                className="text-[#394867]"
+                encryptedClassName="text-[#9BA4B5] font-mono"
+                clickMode="once"
+              />
+            </div>
           </div>
         </motion.div>
 
@@ -150,7 +168,7 @@ export const HeroContent = () => {
           >
             <CometCard className="w-80">
               <div
-                className="flex w-80 cursor-pointer flex-col items-stretch rounded-[16px] border-0 bg-[#1F2121] p-2 md:p-4 shadow-xl"
+                className="flex w-80 cursor-pointer flex-col items-stretch rounded-[16px] border border-[#9BA4B5]/20 bg-[#212A3E] p-2 md:p-4 shadow-xl"
                 style={{
                   transformStyle: "preserve-3d",
                   transform: "none",
@@ -160,7 +178,7 @@ export const HeroContent = () => {
                 <div className="mx-2 flex-1">
                   <div className="relative mt-2 aspect-[3/4] w-full overflow-hidden rounded-[16px]">
                     <Image
-                      loading="lazy"
+                      priority
                       className="absolute inset-0 h-full w-full rounded-[16px] bg-[#000000] object-cover"
                       alt="Subrat Samantaray"
                       src="/profile.jpg"
@@ -174,10 +192,10 @@ export const HeroContent = () => {
                   </div>
                 </div>
                 <div className="mt-2 flex flex-shrink-0 items-center justify-between p-4 font-mono text-white">
-                  <div className="text-xs font-bold">Subrat Samantaray</div>
-                  <div className="text-xs text-gray-300 opacity-50">
-                    #kaizen
+                  <div className="text-xs font-bold text-[#F1F6F9]">
+                    Subrat Samantaray
                   </div>
+                  <div className="text-xs text-[#9BA4B5]">#kaizen</div>
                 </div>
               </div>
             </CometCard>
