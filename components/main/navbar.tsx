@@ -21,13 +21,17 @@ export const Navbar = () => {
     link: link.link,
   }));
 
+  const desktopNavItems = [
+    { name: "Home", link: "#home" },
+    ...navItems,
+  ];
+
   return (
     <div className="relative w-full z-50">
       <NavbarContainer>
         {/* Desktop Navigation */}
         <NavBody>
-          <NavbarLogo />
-          <NavItems items={navItems} />
+          <NavItems items={desktopNavItems} />
           <div className="flex items-center gap-4 z-50">
             <NavbarButton
               variant="primary"
