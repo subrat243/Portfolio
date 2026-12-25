@@ -898,9 +898,51 @@ const GooeyNav: React.FC<GooeyNavProps> = ({
     };
 
     const resizeObserver = new ResizeObserver(() => {
+      const prevRects = rects;
       measure();
-      if (!drops.length) settle(target < 0 ? indexRef.current : target);
-      else render();
+      if (drops.length) {
+        const now = performance.now();
+        for (const drop of drops) {
+          const prevSrc = prevRects[drop.source];
+          const nextSrc = rects[drop.source];
+          const prevDst = prevRects[drop.index];
+          const nextDst = rects[drop.index];
+          if (!prevDst || !nextDst) continue;
+
+          const dxSrc =
+            prevSrc && nextSrc
+              ? nextSrc.x + nextSrc.w / 2 - (prevSrc.x + prevSrc.w / 2)
+              : 0;
+          const dySrc =
+            prevSrc && nextSrc
+              ? nextSrc.y + nextSrc.h / 2 - (prevSrc.y + prevSrc.h / 2)
+              : 0;
+          const dxDst =
+            nextDst.x + nextDst.w / 2 - (prevDst.x + prevDst.w / 2);
+          const dyDst =
+            nextDst.y + nextDst.h / 2 - (prevDst.y + prevDst.h / 2);
+
+          if (drop.state === "waiting") {
+            drop.x += dxSrc;
+            drop.y += dySrc;
+          } else if (drop.path && drop.start !== undefined && drop.duration) {
+            const t = clamp01((now - drop.start) / 1000 / drop.duration);
+            drop.x += dxSrc + (dxDst - dxSrc) * t;
+            drop.y += dySrc + (dyDst - dySrc) * t;
+            drop.path[0] += dxSrc;
+            drop.path[1] += dySrc;
+            drop.path[2] += dxSrc;
+            drop.path[3] += dySrc;
+            drop.path[4] += dxDst;
+            drop.path[5] += dyDst;
+            drop.path[6] += dxDst;
+            drop.path[7] += dyDst;
+          }
+        }
+        render();
+      } else {
+        settle(target < 0 ? indexRef.current : target);
+      }
     });
     resizeObserver.observe(stage);
     resizeObserver.observe(list);
