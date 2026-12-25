@@ -9,6 +9,7 @@ import {
 } from "framer-motion";
 
 import React, { useRef, useState } from "react";
+import GooeyNav from "@/components/ui/gooey-nav";
 
 interface NavbarProps {
   children: React.ReactNode;
@@ -121,35 +122,38 @@ export const NavItems = ({
   onItemClick,
   children,
 }: NavItemsProps) => {
-  const [hovered, setHovered] = useState<number | null>(null);
+  const gooeyItems = items.map((item) => ({
+    label: item.name,
+    href: item.link,
+  }));
 
   return (
-    <motion.div
-      onMouseLeave={() => setHovered(null)}
+    <div
       className={cn(
-        "absolute inset-0 hidden flex-1 flex-row items-center justify-center space-x-2 text-sm font-medium text-[#394867] transition duration-200 lg:flex lg:space-x-2",
+        "hidden flex-1 flex-row items-center lg:flex pr-4",
         className,
       )}
     >
-      {items.map((item, idx) => (
-        <a
-          onMouseEnter={() => setHovered(idx)}
-          onClick={onItemClick}
-          className="relative px-4 py-2 text-[#394867] hover:text-[#212A3E] font-medium transition-colors"
-          key={`link-${idx}`}
-          href={item.link}
-        >
-          {hovered === idx && (
-            <motion.div
-              layoutId="hovered"
-              className="absolute inset-0 h-full w-full rounded-full bg-[#394867]/10"
-            />
-          )}
-          <span className="relative z-20">{item.name}</span>
-        </a>
-      ))}
+      <GooeyNav
+        className="gooey-nav--spread"
+        items={gooeyItems}
+        initialActiveIndex={0}
+        theme="light"
+        color="#212A3E"
+        activeTextColor="#F1F6F9"
+        size="sm"
+        frame={false}
+        particleCount={15}
+        spread={56}
+        animationTime={600}
+        timeVariance={300}
+        gooeyness={0.5}
+        wobble={0.5}
+        hoverEffect
+        onChange={() => onItemClick?.()}
+      />
       {children}
-    </motion.div>
+    </div>
   );
 };
 
