@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Cedarville_Cursive } from "next/font/google";
+import { Inter, Cedarville_Cursive, Roboto_Flex } from "next/font/google";
 import type { PropsWithChildren } from "react";
 
 import { Footer } from "@/components/main/footer";
@@ -27,6 +27,13 @@ const cedarville = Cedarville_Cursive({
   variable: "--font-cedarville",
 });
 
+const robotoFlex = Roboto_Flex({
+  subsets: ["latin"],
+  axes: ["opsz"],
+  display: "swap",
+  variable: "--font-roboto-flex",
+});
+
 export const viewport: Viewport = {
   themeColor: "#F1F6F9",
   width: "device-width",
@@ -41,7 +48,7 @@ export default function RootLayout({ children }: PropsWithChildren) {
   return (
     <html
       lang="en"
-      className={cn(inter.variable, cedarville.variable)}
+      className={cn(inter.variable, cedarville.variable, robotoFlex.variable)}
       suppressHydrationWarning
     >
       <head>
