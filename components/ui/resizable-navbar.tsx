@@ -88,7 +88,7 @@ export const NavBody = ({ children, className, visible }: NavBodyProps) => {
         boxShadow: visible
           ? "0 10px 30px -5px rgba(34, 42, 53, 0.08), 0 1px 2px rgba(0, 0, 0, 0.05), 0 1px 0 rgba(255, 255, 255, 0.1) inset"
           : "0 4px 6px -1px rgba(155, 164, 181, 0.03)",
-        width: visible ? "60%" : "100%",
+        width: visible ? "82%" : "100%",
         borderRadius: visible ? "9999px" : "0px",
         y: visible ? 16 : 0,
         paddingLeft: visible ? "1.5rem" : "2.5rem",
@@ -141,7 +141,7 @@ export const NavItems = ({
         theme="light"
         color="#212A3E"
         activeTextColor="#F1F6F9"
-        size="sm"
+        size="md"
         frame={false}
         particleCount={15}
         spread={56}
