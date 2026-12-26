@@ -8,7 +8,7 @@ import {
   useMotionValueEvent,
 } from "framer-motion";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import GooeyNav from "@/components/ui/gooey-nav";
 
 interface NavbarProps {
@@ -88,7 +88,7 @@ export const NavBody = ({ children, className, visible }: NavBodyProps) => {
         boxShadow: visible
           ? "0 10px 30px -5px rgba(34, 42, 53, 0.08), 0 1px 2px rgba(0, 0, 0, 0.05), 0 1px 0 rgba(255, 255, 255, 0.1) inset"
           : "0 4px 6px -1px rgba(155, 164, 181, 0.03)",
-        width: visible ? "82%" : "100%",
+        width: visible ? "88%" : "100%",
         borderRadius: visible ? "9999px" : "0px",
         y: visible ? 16 : 0,
         paddingLeft: visible ? "1.5rem" : "2.5rem",
@@ -122,10 +122,59 @@ export const NavItems = ({
   onItemClick,
   children,
 }: NavItemsProps) => {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const clickLockUntilRef = useRef(0);
+
   const gooeyItems = items.map((item) => ({
     label: item.name,
     href: item.link,
   }));
+
+  useEffect(() => {
+    let rafId = 0;
+
+    const updateActiveFromScroll = () => {
+      rafId = 0;
+      if (Date.now() < clickLockUntilRef.current) return;
+
+      const nearBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 60;
+      if (nearBottom) {
+        setActiveIndex(items.length - 1);
+        return;
+      }
+
+      const triggerY = window.innerHeight * 0.35;
+      let nextIndex = 0;
+
+      for (let i = 0; i < items.length; i++) {
+        const href = items[i].link;
+        if (!href?.startsWith("#")) continue;
+        const el = document.getElementById(href.slice(1));
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= triggerY) {
+          nextIndex = i;
+        }
+      }
+
+      setActiveIndex(nextIndex);
+    };
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(updateActiveFromScroll);
+      }
+    };
+
+    updateActiveFromScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(rafId);
+    };
+  }, [items]);
 
   return (
     <div
@@ -137,7 +186,7 @@ export const NavItems = ({
       <GooeyNav
         className="gooey-nav--spread"
         items={gooeyItems}
-        initialActiveIndex={0}
+        activeIndex={activeIndex}
         theme="light"
         color="#212A3E"
         activeTextColor="#F1F6F9"
@@ -150,7 +199,11 @@ export const NavItems = ({
         gooeyness={0.5}
         wobble={0.5}
         hoverEffect
-        onChange={() => onItemClick?.()}
+        onChange={(index) => {
+          clickLockUntilRef.current = Date.now() + 900;
+          setActiveIndex(index);
+          onItemClick?.();
+        }}
       />
       {children}
     </div>
