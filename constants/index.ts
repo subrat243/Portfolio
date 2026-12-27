@@ -68,6 +68,9 @@ export const CV_DOWNLOAD_URL = APP_CONFIG.cv.downloadUrl;
 // Skills data from centralized configuration
 export const SKILLS_CATEGORIES = APP_CONFIG.skills.categories;
 
+// Experience data from centralized configuration
+export const EXPERIENCES = APP_CONFIG.experience;
+
 // Animation variants from centralized configuration
 export const ANIMATION_VARIANTS = APP_CONFIG.animations.variants;
 
@@ -112,6 +115,7 @@ export { APP_CONFIG };
 
 const constantsExport = {
   PROJECTS,
+  EXPERIENCES,
   FOOTER_DATA,
   NAV_LINKS,
   CV_DOWNLOAD_URL,
