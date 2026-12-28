@@ -2,10 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import {
-  ArrowTopRightOnSquareIcon,
-  ShieldCheckIcon,
-} from "@heroicons/react/24/outline";
+import { ArrowTopRightOnSquareIcon } from "@heroicons/react/24/outline";
 
 type ProjectCardProps = {
   title: string;
@@ -37,19 +34,15 @@ export const ProjectCard = ({
         <div className="p-6 lg:p-8 flex flex-col flex-grow z-10 relative">
           <div className="absolute -top-24 -right-24 w-48 h-48 bg-gradient-to-br from-[#212A3E]/5 to-transparent rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700 ease-out" />
 
-          <div className="flex items-start justify-between mb-6">
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#F1F6F9] to-white border border-[#9BA4B5]/20 flex items-center justify-center text-[#212A3E] shadow-sm group-hover:scale-110 group-hover:shadow-md transition-all duration-300 relative z-10">
-              <ShieldCheckIcon className="w-6 h-6 stroke-[1.5]" />
-            </div>
+          <div className="flex items-start justify-between gap-3 mb-3">
+            <h3 className="text-xl font-bold text-[#212A3E] group-hover:text-[#212A3E] transition-colors duration-300 line-clamp-2 relative z-10">
+              {title}
+            </h3>
 
-            <div className="w-8 h-8 rounded-full flex items-center justify-center bg-transparent group-hover:bg-[#F1F6F9] text-[#9BA4B5] group-hover:text-[#212A3E] transition-colors duration-300 relative z-10">
+            <div className="w-8 h-8 shrink-0 rounded-full flex items-center justify-center bg-transparent group-hover:bg-[#F1F6F9] text-[#9BA4B5] group-hover:text-[#212A3E] transition-colors duration-300 relative z-10">
               <ArrowTopRightOnSquareIcon className="w-4 h-4 opacity-0 group-hover:opacity-100 -translate-y-1 translate-x-1 group-hover:translate-y-0 group-hover:translate-x-0 transition-all duration-300" />
             </div>
           </div>
-
-          <h3 className="text-xl font-bold text-[#212A3E] mb-3 group-hover:text-[#212A3E] transition-colors duration-300 line-clamp-2 relative z-10">
-            {title}
-          </h3>
           <p className="text-[#394867]/80 leading-relaxed text-sm lg:text-base transition-colors duration-300 flex-grow line-clamp-3 relative z-10">
             {description}
           </p>
