@@ -2,7 +2,8 @@
 import { motion } from "framer-motion";
 import { PROJECTS } from "@/constants";
 
-import { InfiniteMovingProjects } from "@/components/ui/infinite-moving-projects";
+import DepthCarousel from "@/components/ui/depth-carousel";
+import { ProjectCard } from "@/components/sub/project-card";
 import VariableProximity from "@/components/ui/variable-proximity";
 import { useRef } from "react";
 
@@ -52,18 +53,44 @@ export const Projects = () => {
         </motion.div>
       </div>
 
-      {/* Infinite Moving Project Cards - Edge to Edge */}
+      {/* 3D Depth Carousel Project Cards */}
       <motion.div
         initial={{ opacity: 0, y: 40 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.1 }}
         transition={{ duration: 1, ease: "easeOut", delay: 0.1 }}
-        className="w-full relative z-20 mt-4"
+        className="w-full relative z-20 mt-4 h-[460px]"
       >
-        <InfiniteMovingProjects
+        <DepthCarousel
           items={PROJECTS}
-          direction="right"
-          speed="slow"
+          renderItem={(project) => (
+            <ProjectCard
+              title={project.title}
+              description={project.description}
+              link={project.link}
+              technologies={project.technologies}
+            />
+          )}
+          symmetric
+          marquee={false}
+          autoplay
+          autoplayDelay={3200}
+          loop
+          depth={140}
+          spread={320}
+          tilt={0}
+          perspective={1400}
+          visibleCards={2.2}
+          falloff={0.14}
+          blur={2.5}
+          cardWidth={340}
+          cardHeight={360}
+          radius={16}
+          tint="#cbd5e1"
+          duration={600}
+          ease="power3.out"
+          showControls
+          showIndicators
         />
       </motion.div>
     </section>
