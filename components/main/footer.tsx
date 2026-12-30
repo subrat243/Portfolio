@@ -4,7 +4,6 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 
 import { FOOTER_DATA } from "@/constants";
-import { APP_CONFIG } from "@/config/app-config";
 import { LayoutTextFlip } from "@/components/ui/layout-text-flip";
 import TerminalDemo from "@/components/terminal-demo";
 
@@ -12,7 +11,7 @@ export const Footer = () => {
   return (
     <footer
       id="contact"
-      className="w-full h-full bg-transparent text-[#394867] shadow-md p-[15px] py-20 relative z-20 overflow-hidden"
+      className="w-full h-full bg-transparent text-[#394867] shadow-md pt-20 pb-0 relative z-20 overflow-hidden"
     >
       <div className="w-full flex flex-col items-center justify-center m-auto relative z-30 pointer-events-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center max-w-7xl mx-auto w-full mb-16 z-10 relative px-4 pointer-events-auto">
@@ -172,7 +171,7 @@ export const Footer = () => {
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           transition={{ delay: 0.8, duration: 0.5 }}
-          className="mt-8 md:mt-12 mb-[20px] text-[13px] md:text-[15px] text-center border-t border-[#9BA4B5]/30 pt-6 md:pt-8 w-full max-w-4xl pointer-events-auto"
+          className="mt-6 mb-6 text-[13px] md:text-[15px] text-center pt-6 md:pt-8 w-full max-w-4xl px-4 pointer-events-auto"
         >
           <span className="text-[#9BA4B5]">
             &copy; Subrat Samantaray {new Date().getFullYear()} All rights
