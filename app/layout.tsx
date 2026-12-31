@@ -8,6 +8,7 @@ import { StarsCanvas } from "@/components/main/star-background";
 
 import ErrorBoundary from "@/components/error-boundary";
 import ClickSpark from "@/components/ui/click-spark";
+import { SpinningText } from "@/components/ui/spinning-text";
 import { siteConfig } from "@/config";
 import { cn } from "@/lib/utils";
 import { Analytics } from "@vercel/analytics/react";
@@ -85,6 +86,20 @@ export default function RootLayout({ children }: PropsWithChildren) {
               <main className="relative w-full">{children}</main>
               <Footer />
             </div>
+            <a
+              href="#home"
+              aria-label="Back to top"
+              className="fixed bottom-6 right-6 z-40 hidden sm:flex items-center justify-center w-32 h-32 rounded-full pointer-events-auto group"
+            >
+              <SpinningText
+                radius={5.5}
+                duration={12}
+                className="text-xs font-bold uppercase tracking-widest text-[#212A3E]/85 group-hover:text-[#212A3E] transition-colors"
+              >
+                secure • explore • learn •
+              </SpinningText>
+              <span className="absolute w-2.5 h-2.5 rounded-full bg-[#212A3E] group-hover:scale-125 transition-transform" />
+            </a>
           </ClickSpark>
         </ErrorBoundary>
         <Analytics />
